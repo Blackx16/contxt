@@ -1,0 +1,4 @@
+## 2026-07-25 - DOM XSS in Content Script Badge Injection
+**Vulnerability:** Cross-Site Scripting (XSS) via unsanitized variables (`meta.error`, `shared`, `priv`, `HOST.label`) interpolated directly into `innerHTML` inside `extension/content.js`.
+**Learning:** Even internal API responses or configuration properties (like `HOST.label`) can be manipulated by a compromised upstream source or malformed input, leading to DOM-based XSS when injected into the DOM without escaping.
+**Prevention:** Always sanitize dynamic variables using an HTML escaping function (like `esc`) before using `.innerHTML` in vanilla JavaScript to prevent DOM-based XSS.
