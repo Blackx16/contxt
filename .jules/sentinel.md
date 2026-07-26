@@ -1,0 +1,4 @@
+## 2024-05-24 - DOM-based XSS via unescaped API responses in extension
+**Vulnerability:** The browser extension's content script (`extension/content.js`) injects unescaped API error messages (`meta.error`) and counts directly into the shadow DOM via `.innerHTML`.
+**Learning:** Even though the error message is derived from internal API responses or the background script, it still represents a DOM-based XSS vector since a compromised bridge or manipulated HTTP response could contain malicious payloads that get executed in the host page context.
+**Prevention:** When manipulating DOM elements via `.innerHTML` in vanilla JavaScript, always sanitize dynamic variables using an HTML escaping function (like `esc`) to prevent Cross-Site Scripting (XSS). This includes internal API responses or derived metrics, as compromised upstream data can lead to DOM-based XSS.
