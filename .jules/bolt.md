@@ -1,0 +1,3 @@
+## 2024-10-24 - Fast-path Substring Checks for Regex Guardrails
+**Learning:** When looping to search for exact-word matches using regex in Python (evaluating keyword guardrails), the regex engine overhead is significant for negative cases.
+**Action:** Always prepend a fast-path substring check (e.g., `if kw in text_lower`) before calling `re.search` to bypass regex engine overhead for negative cases.
