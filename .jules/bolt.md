@@ -1,0 +1,3 @@
+## 2024-05-24 - Fast-path substring check before regex
+**Learning:** In Python, calling `re.search` inside a loop for exact-word matches incurs significant regex engine overhead, especially for negative cases where the keyword is not in the text.
+**Action:** Always prepend a fast-path substring check (`if kw in text_lower`) before calling `re.search` to quickly bypass the regex engine for negative cases.
