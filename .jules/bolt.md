@@ -1,0 +1,3 @@
+## 2024-05-18 - Optimize Keyword Regex Search in Gateway Rules
+**Learning:** The codebase relies heavily on deterministic guardrails using regex word-boundary searches for privacy toggles (`gateway/rules.py`). Since most keyword checks are negative (the keyword isn't in the text), running the full regex engine `re.search(..., text, re.I)` repeatedly is a massive bottleneck. A simple substring check first bypasses the regex overhead entirely.
+**Action:** When looping to search for exact-word matches using regex, always prepend a fast-path substring check (e.g., `if kw in text_lower:`) before calling `re.search` to bypass regex engine overhead for negative cases.

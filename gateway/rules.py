@@ -45,12 +45,13 @@ def rule_hits(text, private_keywords=None):
     # (int, list, None from a malformed ingest) must degrade to "no text",
     # never crash the regex engine on `.search()` / `.lower()`.
     text = "" if text is None else str(text)
+    text_lower = text.lower()
     hits = [name for name, pat in _PATTERNS.items() if pat.search(text)]
     # Keyword hits are case-insensitive WORD-boundary matches, not substrings, so
     # "emi" fires on the loan term but not inside "reminder"/"premium". Still
     # catches the whole keyword anywhere in the text; mixed-case toggles work too.
     for kw in private_keywords:
         k = str(kw).lower()
-        if re.search(r"\b" + re.escape(k) + r"\b", text, re.I):
+        if k in text_lower and re.search(r"\b" + re.escape(k) + r"\b", text, re.I):
             hits.append(f"kw:{k}")
     return hits
