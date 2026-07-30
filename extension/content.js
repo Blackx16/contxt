@@ -64,6 +64,8 @@
 
   // ── Utilities ────────────────────────────────────────────────────────────────
 
+  const esc = (s) => String(s).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+
   const isVisible = (el) => {
     if (!el) return false;
     const r = el.getBoundingClientRect();
@@ -259,7 +261,7 @@
         <div class="body">
           ${
             errored
-              ? `<div class="err">Couldn't reach Contxt (${clip(meta.error, 60)}).</div>`
+              ? `<div class="err">Couldn't reach Contxt (${esc(clip(meta.error, 60))}).</div>`
               : `
             <div class="row"><span class="k">→ this AI</span>
               <span class="v shared">${shared} shared card${shared === 1 ? '' : 's'} injected</span></div>
