@@ -1,0 +1,6 @@
+## 2026-07-31 - Escaping values inserted into DOM via innerHTML in content.js
+**Vulnerability:** In `extension/content.js`, when rendering the Contxt badge, the `meta.error` string is inserted directly into the DOM using `root.innerHTML = \`... ${clip(meta.error, 60)} ...\``. Since `meta.error` can be influenced by external responses or local configuration that isn't inherently safe HTML, this poses a risk of DOM-based XSS, even if it's currently clipped to 60 characters and originates from our local background script. Furthermore, `HOST.label` is also injected unescaped, and while it's currently defined locally in `HOSTS`, it's good practice to sanitize all string interpolations in `innerHTML`.
+
+**Learning:** The `innerHTML` assignment is a known sink for DOM-based XSS. When building HTML strings dynamically, all variable inputs should be explicitly HTML-escaped unless they are strictly controlled and known to be safe. We must include an `esc` function (similar to the one in `popup.js`) in `content.js` and apply it to variables like `meta.error` and `HOST.label`.
+
+**Prevention:** Always use HTML entity encoding for dynamic text content inserted via `innerHTML`, or prefer `textContent` / `innerText` and DOM methods (`createElement`, `appendChild`) where possible to avoid the risk entirely.
