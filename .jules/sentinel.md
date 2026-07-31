@@ -1,0 +1,4 @@
+## 2025-02-27 - DOM-based XSS in Extension Content Script
+**Vulnerability:** extension/content.js uses `.innerHTML` to render the privacy badge dynamically based on data from the Contxt MCP server. The `meta.error` and `meta.source` values are interpolated into the string directly without sanitization, creating a DOM-based XSS vulnerability if upstream data is compromised or spoofed.
+**Learning:** Even internal extensions interacting with a "trusted" local bridge must sanitize dynamic data, as a compromised local service or a malicious AI service altering the proxy response can achieve code execution within the context of the user's current AI session.
+**Prevention:** Always use HTML sanitization functions (e.g. escaping HTML entities) when injecting variables into template strings bound for `.innerHTML` in browser extensions.
