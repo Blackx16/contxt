@@ -1,0 +1,4 @@
+## 2024-05-01 - DOM-based XSS in Extension Content Script
+**Vulnerability:** Unsanitized variables (`meta.error` and `HOST.label`) were directly interpolated into an HTML string assigned via `.innerHTML` in the browser extension's content script.
+**Learning:** Even internal API responses and constants can be vectors for DOM-based XSS if compromised upstream. Never construct HTML directly from unescaped dynamic text.
+**Prevention:** Always use an HTML escaping function (like `esc()`) to sanitize dynamic strings before interpolating them into HTML strings that will be parsed as DOM, or use safe APIs like `textContent` when possible.
