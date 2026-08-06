@@ -1,0 +1,4 @@
+## 2024-05-24 - Missing HTML sanitization in DOM injection
+**Vulnerability:** DOM-based Cross-Site Scripting (XSS) vulnerability in `extension/content.js`. The extension injects context cards into host pages using `.innerHTML` to render an on-brand badge. The variables `HOST.label` and `meta.error` are not HTML-escaped before being interpolated into the HTML string, which can lead to XSS if a compromised upstream source or an attacker-controlled chat host label contains malicious HTML.
+**Learning:** Even internal API responses and derived metrics can carry XSS payloads. Extensions executing in the context of host pages must treat all dynamic data injected via `.innerHTML` as potentially untrusted.
+**Prevention:** Always sanitize dynamic variables using an HTML escaping function (like `esc`) before interpolating them into HTML strings used with `.innerHTML`, or use safer DOM manipulation methods like `.textContent` where possible.
