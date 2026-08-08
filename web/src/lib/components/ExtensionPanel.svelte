@@ -388,6 +388,10 @@
 	.switch:hover {
 		border-color: var(--rule-strong);
 	}
+	.switch:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 3px;
+	}
 	.switch.on {
 		background: var(--gold);
 		border-color: var(--gold);
@@ -437,6 +441,10 @@
 	}
 	.chip:hover {
 		color: var(--champagne);
+	}
+	.chip:focus-visible {
+		outline: 2px solid var(--patina);
+		outline-offset: 3px;
 	}
 	.chip.active {
 		background: var(--graphite-2);

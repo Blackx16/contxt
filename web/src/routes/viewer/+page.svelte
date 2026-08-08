@@ -203,6 +203,10 @@
 	.chip:hover {
 		color: var(--champagne);
 	}
+	.chip:focus-visible {
+		outline: 2px solid var(--patina);
+		outline-offset: 3px;
+	}
 	.chip.active {
 		background: var(--graphite-2);
 		color: var(--gold);
