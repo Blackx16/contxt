@@ -303,6 +303,10 @@
 		color: var(--champagne);
 		border-color: var(--rule-strong);
 	}
+	.chip.reset:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 3px;
+	}
 	.banner {
 		background: color-mix(in srgb, var(--vermilion) 12%, transparent);
 		border: 1px solid color-mix(in srgb, var(--vermilion) 45%, var(--rule));
@@ -662,6 +666,11 @@
 	}
 	.btn-link:hover {
 		color: var(--champagne);
+	}
+	.btn-link:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 3px;
+		border-radius: var(--r-xs);
 	}
 	.paste {
 		width: 100%;

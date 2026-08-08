@@ -240,6 +240,10 @@
 		color: var(--champagne);
 		border-color: var(--rule-strong);
 	}
+	.btn-lock:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 3px;
+	}
 	/* Locked panel — shows the raw ciphertext blob */
 	.locked {
 		background: var(--lacquer-deep);
@@ -294,6 +298,10 @@
 	.btn-decrypt:hover:not(:disabled) {
 		background: color-mix(in srgb, var(--gold) 15%, transparent);
 		border-color: var(--gold);
+	}
+	.btn-decrypt:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 3px;
 	}
 	.btn-decrypt:disabled {
 		opacity: 0.6;

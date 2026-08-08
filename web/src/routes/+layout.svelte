@@ -110,6 +110,10 @@
 	.nav-link:hover {
 		color: var(--gold);
 	}
+	.nav-link:focus-visible {
+		outline: 2px solid var(--gold);
+		outline-offset: 3px;
+	}
 	.nav-link.active {
 		color: var(--champagne);
 		box-shadow: inset 0 -2px 0 var(--gold);
@@ -140,6 +144,10 @@
 	.demo-toggle:hover {
 		border-color: var(--rule-strong);
 		color: var(--champagne);
+	}
+	.demo-toggle:focus-visible {
+		outline: 2px solid var(--patina);
+		outline-offset: 3px;
 	}
 	.dt-switch {
 		position: relative;

@@ -151,6 +151,10 @@ a:hover {
 	transform: translateY(-1px);
 	border-color: var(--rule-strong);
 }
+.btn:focus-visible {
+	outline: 2px solid var(--patina);
+	outline-offset: 3px;
+}
 .btn:active {
 	transform: translateY(0);
 }
@@ -170,12 +174,18 @@ a:hover {
 	border-color: var(--gold-pale);
 	color: var(--lacquer-deep);
 }
+.btn-primary:focus-visible {
+	outline-color: var(--gold);
+}
 .btn-secondary {
 	color: var(--gold);
 	border-color: var(--rule-strong);
 }
 .btn-secondary:hover {
 	color: var(--gold-pale);
+}
+.btn-secondary:focus-visible {
+	outline-color: var(--gold);
 }
 
 /* Tags — slim, mono, hairline-bounded. Gold = private, patina = shared */
