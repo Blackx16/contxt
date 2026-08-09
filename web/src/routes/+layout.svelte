@@ -31,9 +31,11 @@
 		<div class="right">
 			<nav>
 				{#each nav as item (item.href)}
+					{@const isActive = page.url.pathname.startsWith(base + item.href)}
 					<a
 						class="nav-link"
-						class:active={page.url.pathname.startsWith(base + item.href)}
+						class:active={isActive}
+						aria-current={isActive ? 'page' : undefined}
 						href="{base}{item.href}">{item.label}</a
 					>
 				{/each}
