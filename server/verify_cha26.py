@@ -30,6 +30,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # Deterministic, machine-independent run: offline draft + throwaway DB.
+os.environ["CONTXT_EXTENSION_IDS"] = "abc123"
 os.environ["CONTXT_MOCK_GEMMA"] = "1"
 os.environ["CONTXT_DB"] = str(Path(tempfile.mkdtemp(prefix="contxt_cha26_")) / "contxt.db")
 
@@ -91,8 +92,10 @@ def main() -> int:
             "SHARED context is readable cross-origin by an arbitrary website!"
         assert _acao("http://localhost.evil.com") is None, \
             "SHARED context is readable cross-origin by a spoofed localhost prefix domain!"
-        assert (_acao("chrome-extension://abc123") or "").startswith("chrome-extension://"), \
+        assert _acao("chrome-extension://abc123") == "chrome-extension://abc123", \
             "the extension origin should be allowed to read the bridge"
+        assert _acao("chrome-extension://evil456") is None, \
+            "an arbitrary extension origin should NOT be allowed to read the bridge"
         print("2b. CORS locked to extension/localhost origins — no blanket '*' ✓")
 
         # 3) MONEY-SHOT: a PRIVATE query. The crown jewel is counted as withheld,

@@ -126,13 +126,19 @@ DEFAULT_HOST = os.getenv("CONTXT_BRIDGE_HOST", "127.0.0.1")
 # Access-Control-Allow-Origin header and the browser blocks it from reading the
 # body. Non-browser clients (curl) send no Origin and are unaffected.
 
+# Security Fix: Only allow explicitly whitelisted extension IDs to prevent
+# malicious extensions from reading shared context via the local bridge.
+_ALLOWED_EXTENSIONS = set(
+    ext.strip() for ext in (os.getenv("CONTXT_EXTENSION_IDS") or "").split(",") if ext.strip()
+)
+
 def _is_allowed_origin(origin: str | None) -> bool:
     if not origin:
         return False
     try:
         parsed = urlparse(origin)
         if parsed.scheme in ("chrome-extension", "moz-extension"):
-            return True
+            return parsed.hostname in _ALLOWED_EXTENSIONS
         if parsed.scheme == "http" and parsed.hostname in ("localhost", "127.0.0.1"):
             return True
         return False
