@@ -1,0 +1,4 @@
+## 2024-05-18 - Missing DOM Sanitization in Extension Badge
+**Vulnerability:** DOM-based XSS when rendering the extension badge because `meta.error` was inserted directly into `root.innerHTML` without escaping HTML entities.
+**Learning:** `extension/content.js` dynamically generates DOM content from backend API responses (e.g. error strings). Although the error string generally comes from the Contxt HTTP bridge (which shouldn't send malicious payload), an attacker intercepting or influencing the HTTP bridge traffic, or even a hijacked upstream context source, could inject malicious payload resulting in XSS in the context of the host page (like ChatGPT or Claude).
+**Prevention:** Whenever directly inserting untrusted or potentially tampered data using `.innerHTML` (especially in vanilla JavaScript where framework auto-escaping isn't present), always use a robust escaping function to neutralize HTML characters (e.g., `<` to `&lt;`).
