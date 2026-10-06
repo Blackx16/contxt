@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Contxt or our fine-tuned on-device models in your research or project, please cite it as below."
+authors:
+  - family-names: "Solanki"
+    given-names: "Chandraveer Singh"
+  - family-names: "K.R."
+    given-names: "Theerth"
+title: "Contxt: A Portable, Privacy-First Context Layer and MCP Server for AI"
+version: 0.1.0
+date-released: 2026-07-13
+url: "https://github.com/Blackx16/contxt"
+repository-code: "https://github.com/Blackx16/contxt"
+keywords:
+  - model-context-protocol
+  - on-device-ai
+  - webgpu
+  - gemma
+  - data-privacy
+  - ai-context
