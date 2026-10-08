@@ -185,6 +185,10 @@
 	.switch:hover {
 		border-color: var(--rule-strong);
 	}
+	.switch:focus-visible {
+		outline: 2px solid var(--champagne);
+		outline-offset: 2px;
+	}
 	.switch.on {
 		background: var(--gold);
 		border-color: var(--gold);
