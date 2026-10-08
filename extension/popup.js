@@ -358,7 +358,7 @@ function renderTier(r) {
   if (!r || r.ok === false) { $('result').innerHTML = `<div class="ctx">Error: ${esc(r?.error ?? 'no response')}</div>`; return; }
   const cats = (r.categories || []).join(', ') || '—';
   $('result').innerHTML =
-    `<div class="ctx"><span class="badge ${r.tier}">${r.tier}</span>` +
+    `<div class="ctx"><span class="badge ${esc(r.tier)}">${esc(r.tier)}</span>` +
     `<div class="row"><span class="k">sensitivity:</span> ${esc(r.sensitivity)}</div>` +
     `<div class="row"><span class="k">categories:</span> ${esc(cats)}</div>` +
     `<div class="row"><span class="k">reason:</span> ${esc(r.reason || '—')}</div></div>`;
